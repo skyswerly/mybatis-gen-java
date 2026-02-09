@@ -3,7 +3,8 @@ package com.sky.utils;
 /**
  * @ClassName StringUtils
  * @Description 字符串处理工具类
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 20:22
  */
 public class StringUtils {

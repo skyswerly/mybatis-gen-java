@@ -14,7 +14,8 @@ import java.nio.charset.StandardCharsets;
 /**
  * @ClassName BuildPojo
  * @Description 生成pojo
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 23:12
  */
 public class BuildPojo {
@@ -73,6 +74,15 @@ public class BuildPojo {
                     break;
                 }
             }
+            for (FieldInfo field : tableInfo.getFieldList()) {
+                if(ArrayUtils.contains(Constants.DATE_LIST,field.getSqlType()) || ArrayUtils.contains(Constants.DATE_TIME_LIST,field.getSqlType())){
+                    bufferedWriter.write("import " + Constants.PACKAGE_ENUMS + ".DateTimePatternEnum;");
+                    bufferedWriter.newLine();
+                    bufferedWriter.write("import " + Constants.PACKAGE_UTILS + ".DateUtils;");
+                    bufferedWriter.newLine();
+                    break;
+                }
+            }
             bufferedWriter.newLine();
 
             //类注释
@@ -124,13 +134,20 @@ public class BuildPojo {
             //toString方法重写
             StringBuilder sb = new StringBuilder();
             for (FieldInfo field : tableInfo.getFieldList()) {
+                String properName = field.getPropertyName();
+                if(ArrayUtils.contains(Constants.DATE_TIME_LIST,field.getSqlType())){
+                    properName = "DateUtils.format(" + properName + ", DateTimePatternEnum.YYYY_MM_DD_HH_MM_SS.getPattern())";
+                }else if(ArrayUtils.contains(Constants.DATE_LIST,field.getSqlType())){
+                    properName = "DateUtils.format(" + properName + ", DateTimePatternEnum.YYYY_MM_DD.getPattern())";
+                }
+
                 sb.append(field.getComment()).append(":\"")
                         .append(" + ")
                         .append("(")
                         .append(field.getPropertyName())
                         .append(" == null ? ")
                         .append("\"空\" : ")
-                        .append(field.getPropertyName())
+                        .append(properName)
                         .append(")")
                         .append(" + ");
                 sb.append("\", ");

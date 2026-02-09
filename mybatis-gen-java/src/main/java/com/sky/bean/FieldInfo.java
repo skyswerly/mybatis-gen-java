@@ -5,7 +5,8 @@ import lombok.Data;
 /**
  * @ClassName FieldInfo
  * @Description 字段信息类
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 19:41
  */
 @Data

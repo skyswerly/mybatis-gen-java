@@ -7,35 +7,45 @@ import java.util.Map;
 /**
  * @ClassName Constants
  * @Description 常量类：读取配置信息中的常量
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 19:51
  */
 public class Constants {
 
     public static Boolean IGNORE_TABLE_PREFIX;
 
-    public static String SUFFIX_BEAN_PARAM;
+    public static String SUFFIX_BEAN_QUERY;
+    public static String SUFFIX_BEAN_QUERY_FUZZY;
+    public static String SUFFIX_BEAN_QUERY_TIME_START;
+    public static String SUFFIX_BEAN_QUERY_TIME_END;
 
+    //sql-java类型映射map
     public static final Map<String, String> SQL_TO_JAVA_TYPE_MAP;
 
+    //sql特殊类型列表
     public static final String[] DATE_LIST = {"date"};
-
     public static final String[] DATE_TIME_LIST = {"datetime","timestamp"};
-
     public static final String[] DECIMAL_LIST = {"decimal","double","float"};
+    public static final String[] STRING_LIST = {"char","varchar","text","mediumtext","longtext"};
 
-    public static String PATH_BASE;
-
+    //package
     public static String PACKAGE_BASE;
-
     public static String PACKAGE_POJO;
+    public static String PACKAGE_QUERY;
+    public static String PACKAGE_UTILS;
+    public static String PACKAGE_ENUMS;
 
+    //path
+    public static String PATH_BASE;
     public static String PATH_JAVA = "java";
-
     public static String PATH_RESOURCES = "resources/";
-
     public static String PATH_POJO;
+    public static String PATH_QUERY;
+    public static String PATH_UTILS;
+    public static String PATH_ENUMS;
 
+    //作者名称
     public static String AUTHOR_NAME;
 
     //需要忽略的属性
@@ -62,7 +72,10 @@ public class Constants {
 
         IGNORE_TABLE_PREFIX = Boolean.valueOf(PropertiesUtils.getProperty("ignore.table.prefix"));
 
-        SUFFIX_BEAN_PARAM = PropertiesUtils.getProperty("suffix.bean.param");
+        SUFFIX_BEAN_QUERY = PropertiesUtils.getProperty("suffix.bean.query");
+        SUFFIX_BEAN_QUERY_FUZZY = PropertiesUtils.getProperty("suffix.bean.query.fuzzy");
+        SUFFIX_BEAN_QUERY_TIME_START = PropertiesUtils.getProperty("suffix.bean.query.time.start");
+        SUFFIX_BEAN_QUERY_TIME_END = PropertiesUtils.getProperty("suffix.bean.query.time.end");
 
         SQL_TO_JAVA_TYPE_MAP = Map.ofEntries(Map.entry("varchar", "String"),
                 Map.entry("char", "String"), Map.entry("text", "String"),
@@ -76,10 +89,16 @@ public class Constants {
         //定义Package
         PACKAGE_BASE = PropertiesUtils.getProperty("package.base");
         PACKAGE_POJO = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.pojo");
+        PACKAGE_QUERY = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.query");
+        PACKAGE_UTILS = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.utils");
+        PACKAGE_ENUMS = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.enums");
 
         //定义Path
         PATH_BASE = PropertiesUtils.getProperty("path.base") + PATH_JAVA;
         PATH_POJO = PATH_BASE + "/" + PACKAGE_POJO.replace(".","/");
+        PATH_QUERY = PATH_BASE + "/" + PACKAGE_QUERY.replace(".","/");
+        PATH_UTILS = PATH_BASE + "/" + PACKAGE_UTILS.replace(".","/");
+        PATH_ENUMS = PATH_BASE + "/" + PACKAGE_ENUMS.replace(".","/");
 
         //定义作者名称(类注释生成使用)
         AUTHOR_NAME = PropertiesUtils.getProperty("author.name");
@@ -88,10 +107,12 @@ public class Constants {
     public static void main(String[] args) {
         System.out.println(PACKAGE_BASE);
         System.out.println(PACKAGE_POJO);
+        System.out.println(PACKAGE_UTILS);
 
         System.out.println();
 
         System.out.println(PATH_BASE);
         System.out.println(PATH_POJO);
+        System.out.println(PATH_UTILS);
     }
 }

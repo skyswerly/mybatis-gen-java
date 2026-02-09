@@ -14,7 +14,7 @@ import java.util.Date;
 /**
  * @ClassName BuildComment
  * @Description 注释生成类
- * @Author skyswerly
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/2 22:50
  */
 public class BuildComment {
@@ -29,6 +29,7 @@ public class BuildComment {
             bufferedWriter.write("/**\n" +
                     " * @ClassName " + tableInfo.getBeanName() + "\n" +
                     " * @Description " + tableInfo.getComment() + "\n" +
+                    " * " + "\n" +
                     " * @Author " + Constants.AUTHOR_NAME + "\n" +
                     " * @Date " + DateUtils.format(new Date(), DateUtils.YYYY_MM_DD_HH_MM) + "\n" +
                     " */");

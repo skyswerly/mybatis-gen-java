@@ -3,7 +3,6 @@ package com.sky.builder;
 import com.sky.bean.FieldInfo;
 import com.sky.bean.TableInfo;
 import com.sky.constants.Constants;
-import com.sky.utils.JsonUtils;
 import com.sky.utils.PropertiesUtils;
 import com.sky.utils.StringUtils;
 import org.apache.commons.lang3.ArrayUtils;
@@ -19,7 +18,8 @@ import java.util.Map;
 /**
  * @ClassName BuildTable
  * @Description 读表
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 0:50
  */
 public class BuildTable {
@@ -79,7 +79,7 @@ public class BuildTable {
                 tableInfo.setTableName(tableName);
                 tableInfo.setBeanName(tableBeanName);
                 tableInfo.setComment(comment);
-                tableInfo.setBeanParamName(tableBeanName + Constants.SUFFIX_BEAN_PARAM);
+                tableInfo.setBeanParamName(tableBeanName + Constants.SUFFIX_BEAN_QUERY);
 //                logger.info("表信息：表名：{}，表beanName：{}，表注释：{}，表BeanParamName：{}",tableName,tableBeanName,comment,tableInfo.getBeanParamName());
 
                 //4.表属性集合赋值与字段判断属性赋值

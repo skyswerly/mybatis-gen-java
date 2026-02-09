@@ -8,7 +8,8 @@ import java.util.Map;
 /**
  * @ClassName TableInfo
  * @Description 表信息类
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 19:30
  */
 @Data

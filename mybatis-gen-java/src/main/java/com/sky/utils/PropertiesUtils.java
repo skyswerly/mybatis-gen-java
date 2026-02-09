@@ -8,7 +8,8 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * @ClassName PropertiesUtils
  * @Description 读取配置文件
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 0:37
  */
 public class PropertiesUtils {

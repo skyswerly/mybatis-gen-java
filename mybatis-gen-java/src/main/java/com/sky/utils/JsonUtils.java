@@ -6,7 +6,8 @@ import com.alibaba.fastjson.serializer.SerializerFeature;
 /**
  * @ClassName JsonUtils
  * @Description Json数据处理
- * @Author skyswerly
+ *
+ * @Author skyswerly-2818348557@qq.com
  * @Date 2026/2/1 22:10
  */
 public class JsonUtils {
