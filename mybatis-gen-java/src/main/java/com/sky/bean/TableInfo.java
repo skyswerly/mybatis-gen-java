@@ -2,6 +2,7 @@ package com.sky.bean;
 
 import lombok.Data;
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -13,7 +14,7 @@ import java.util.Map;
  * @Date 2026/2/1 19:30
  */
 @Data
-public class TableInfo {
+public class TableInfo implements Serializable {
     /**
      * 表名
      */

@@ -5,11 +5,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
- * @ClassName UserBeauty
- * @Description 靓号表
- * 
+ * @ClassName UserBeautyQuery
+ * @Description 靓号表查询对象
  * @Author skyswerly-2818348557@qq.com
- * @Date 2026/02/09 21:49
+ * @Date 2026/02/10 22:06
  */
 @Data
 @AllArgsConstructor

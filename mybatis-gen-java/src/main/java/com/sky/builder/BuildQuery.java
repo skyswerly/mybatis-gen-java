@@ -3,8 +3,8 @@ package com.sky.builder;
 import com.sky.bean.FieldInfo;
 import com.sky.bean.TableInfo;
 import com.sky.constants.Constants;
-import com.sky.utils.DateUtils;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.SerializationUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -62,7 +62,10 @@ public class BuildQuery {
             bufferedWriter.newLine();
 
             //类注释
-            BuildComment.createClassComment(bufferedWriter, tableInfo);
+            TableInfo clazzCommentInfo = SerializationUtils.clone(tableInfo);
+            clazzCommentInfo.setBeanName(clazzCommentInfo.getBeanName() + "Query");
+            clazzCommentInfo.setComment(clazzCommentInfo.getComment() + "查询对象");
+            BuildComment.createClassComment(bufferedWriter, clazzCommentInfo);
 
             //类注解
             bufferedWriter.write("@Data");
@@ -134,7 +137,5 @@ public class BuildQuery {
                 }
             }
         }
-
-
     }
 }

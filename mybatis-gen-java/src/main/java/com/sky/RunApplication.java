@@ -1,10 +1,7 @@
 package com.sky;
 
 import com.sky.bean.TableInfo;
-import com.sky.builder.BuildBase;
-import com.sky.builder.BuildPojo;
-import com.sky.builder.BuildQuery;
-import com.sky.builder.BuildTable;
+import com.sky.builder.*;
 
 import java.util.List;
 
@@ -30,6 +27,9 @@ public class RunApplication {
 
             //创建query
             BuildQuery.execute(tableInfo);
+
+            //创建Mapper
+            BuildMapper.execute(tableInfo);
         }
     }
 }

@@ -19,6 +19,7 @@ public class Constants {
     public static String SUFFIX_BEAN_QUERY_FUZZY;
     public static String SUFFIX_BEAN_QUERY_TIME_START;
     public static String SUFFIX_BEAN_QUERY_TIME_END;
+    public static String SUFFIX_MAPPERS;
 
     //sql-java类型映射map
     public static final Map<String, String> SQL_TO_JAVA_TYPE_MAP;
@@ -35,6 +36,7 @@ public class Constants {
     public static String PACKAGE_QUERY;
     public static String PACKAGE_UTILS;
     public static String PACKAGE_ENUMS;
+    public static String PACKAGE_MAPPERS;
 
     //path
     public static String PATH_BASE;
@@ -44,6 +46,7 @@ public class Constants {
     public static String PATH_QUERY;
     public static String PATH_UTILS;
     public static String PATH_ENUMS;
+    public static String PATH_MAPPERS;
 
     //作者名称
     public static String AUTHOR_NAME;
@@ -76,6 +79,7 @@ public class Constants {
         SUFFIX_BEAN_QUERY_FUZZY = PropertiesUtils.getProperty("suffix.bean.query.fuzzy");
         SUFFIX_BEAN_QUERY_TIME_START = PropertiesUtils.getProperty("suffix.bean.query.time.start");
         SUFFIX_BEAN_QUERY_TIME_END = PropertiesUtils.getProperty("suffix.bean.query.time.end");
+        SUFFIX_MAPPERS = PropertiesUtils.getProperty("suffix.mappers");
 
         SQL_TO_JAVA_TYPE_MAP = Map.ofEntries(Map.entry("varchar", "String"),
                 Map.entry("char", "String"), Map.entry("text", "String"),
@@ -92,6 +96,7 @@ public class Constants {
         PACKAGE_QUERY = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.query");
         PACKAGE_UTILS = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.utils");
         PACKAGE_ENUMS = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.enums");
+        PACKAGE_MAPPERS = PACKAGE_BASE + "." + PropertiesUtils.getProperty("package.mappers");
 
         //定义Path
         PATH_BASE = PropertiesUtils.getProperty("path.base") + PATH_JAVA;
@@ -99,6 +104,7 @@ public class Constants {
         PATH_QUERY = PATH_BASE + "/" + PACKAGE_QUERY.replace(".","/");
         PATH_UTILS = PATH_BASE + "/" + PACKAGE_UTILS.replace(".","/");
         PATH_ENUMS = PATH_BASE + "/" + PACKAGE_ENUMS.replace(".","/");
+        PATH_MAPPERS = PATH_BASE + "/" + PACKAGE_MAPPERS.replace(".","/");
 
         //定义作者名称(类注释生成使用)
         AUTHOR_NAME = PropertiesUtils.getProperty("author.name");

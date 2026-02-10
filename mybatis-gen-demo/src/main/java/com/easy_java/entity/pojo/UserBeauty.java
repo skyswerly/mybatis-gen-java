@@ -9,9 +9,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 /**
  * @ClassName UserBeauty
  * @Description 靓号表
- * 
  * @Author skyswerly-2818348557@qq.com
- * @Date 2026/02/09 21:49
+ * @Date 2026/02/10 22:06
  */
 @Data
 @AllArgsConstructor

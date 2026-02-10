@@ -14,9 +14,8 @@ import com.easy_java.utils.DateUtils;
 /**
  * @ClassName User
  * @Description 用户信息表
- * 
  * @Author skyswerly-2818348557@qq.com
- * @Date 2026/02/09 21:49
+ * @Date 2026/02/10 22:06
  */
 @Data
 @AllArgsConstructor

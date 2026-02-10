@@ -29,7 +29,6 @@ public class BuildComment {
             bufferedWriter.write("/**\n" +
                     " * @ClassName " + tableInfo.getBeanName() + "\n" +
                     " * @Description " + tableInfo.getComment() + "\n" +
-                    " * " + "\n" +
                     " * @Author " + Constants.AUTHOR_NAME + "\n" +
                     " * @Date " + DateUtils.format(new Date(), DateUtils.YYYY_MM_DD_HH_MM) + "\n" +
                     " */");

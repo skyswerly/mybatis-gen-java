@@ -34,6 +34,13 @@ public class BuildBase {
         //生成工具类
         headInfoList.add("package " + Constants.PACKAGE_UTILS + ";");
         build(headInfoList,"DateUtils", Constants.PATH_UTILS);
+
+        //清空headInfoList
+        headInfoList.clear();
+
+        //生成baseMapper
+        headInfoList.add("package " + Constants.PACKAGE_MAPPERS + ";");
+        build(headInfoList,"BaseMapper", Constants.PATH_MAPPERS);
     }
 
     private static void build(List<String> headInfoList, String fileName, String outputPath){

@@ -2,6 +2,8 @@ package com.sky.bean;
 
 import lombok.Data;
 
+import java.io.Serializable;
+
 /**
  * @ClassName FieldInfo
  * @Description 字段信息类
@@ -10,7 +12,7 @@ import lombok.Data;
  * @Date 2026/2/1 19:41
  */
 @Data
-public class FieldInfo {
+public class FieldInfo  implements Serializable {
     /**
      * 字段名称
      */
